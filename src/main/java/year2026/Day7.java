@@ -33,30 +33,28 @@ class Day7 {
 
     private static void solve() {
         var SHOVEL = locationStore.getLocation("SHOVEL");
-        var unfoundList = new ArrayList<>(locationStore.list);
-        mainLoop: while (true) {
-            for (int i = 0; i < unfoundList.size(); i++) {
-                var location = unfoundList.get(i);
-                if (location.find()) {
-                    unfoundList.remove(i--);
-                    System.out.println("unfoundList size reduced to: "+unfoundList.size());
-                    if (location == SHOVEL) break mainLoop;
-                }
+        var unfoundQueue = new ArrayDeque<>(locationStore.list);
+        while (true) {
+            var location = unfoundQueue.remove();
+            if (location.find()) {
+                System.out.println("unfoundQueue size reduced to: "+ unfoundQueue.size());
+                if (location == SHOVEL) break;
+            } else {
+                unfoundQueue.addLast(location);
             }
         }
         System.out.println("\nShovel coordinates (part 1 answer): "+SHOVEL.y+","+SHOVEL.x);
-        var X = locationStore.getLocation("X");
-        mainLoop: while (true) { // gets stuck...
-            for (int i = 0; i < unfoundList.size(); i++) {
-                var location = unfoundList.get(i);
-                if (location.find()) {
-                    unfoundList.remove(i--);
-                    System.out.println("unfoundList size reduced to: "+unfoundList.size());
-                    if (location == X) break mainLoop;
-                }
-            }
-        }
-        System.out.println("\nX coordinates (part 2 answer): "+X.y+","+X.x);
+//        var X = locationStore.getLocation("X");
+//        while (true) { // Gets stuck
+//            var location = unfoundQueue.remove();
+//            if (location.find()) {
+//                System.out.println("unfoundQueue size reduced to: "+ unfoundQueue.size());
+//                if (location == X) break;
+//            } else {
+//                unfoundQueue.addLast(location);
+//            }
+//        }
+//        System.out.println("\nX coordinates (part 2 answer): "+X.y+","+X.x);
     }
 
     private static class LocationStore {
